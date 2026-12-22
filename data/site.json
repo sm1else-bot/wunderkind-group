@@ -1,7 +1,10 @@
 {
   "origin": "https://wunderkind.group",
-  "about": ["The Wunderkind Group is a venture studio evolving into a diversified holding company.", "Our portfolio brings together ventures across technology, research, music and creative work."],
+  "about": [
+    "The Wunderkind Group is a venture studio evolving into a diversified holding company.",
+    "Our portfolio brings together ventures across technology, research, music and creative work."
+  ],
   "careersUrl": null,
   "contactEmail": null,
-  "lostnfound": {"logo": null,"releases": []}
+  "lostnfound": { "logo": null, "releases": [] }
 }

@@ -1,0 +1,97 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+const entries = JSON.parse(readFileSync("data/portfolio.json", "utf8"));
+test("pages meet automated accessibility checks", async ({ page }) => {
+  for (const route of ["/", "/about", "/careers", "/contact", "/lostnfound"]) {
+    await page.goto(route);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  }
+});
+test("exact directory, correct order and approved destinations", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator(".cell")).toHaveCount(12);
+  await expect(page.locator(".cell h2")).toHaveText(entries.map((p) => p.name));
+  for (const entry of entries) {
+    const card = page.locator(".cell." + entry.id);
+    if (entry.url)
+      await expect(card.locator("a")).toHaveAttribute("href", entry.url);
+    else await expect(card.locator("a")).toHaveCount(0);
+  }
+  await expect(page.locator(".pocketpixels .details p")).toHaveCount(0);
+});
+test("keyboard reveals details and permits direct navigation", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const button = page.locator(".pavilion button");
+  await button.focus();
+  await expect(page.locator(".pavilion .details")).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Enter");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.locator(".lostnfound .cell-link").focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/lostnfound\/?$/);
+  await expect(page.getByText("No releases listed.")).toBeVisible();
+});
+test("supporting pages and unknown routes", async ({ page, request }) => {
+  for (const route of ["about", "careers", "contact", "lostnfound"]) {
+    const response = await page.goto("/" + route);
+    expect(response.status()).toBe(200);
+    await expect(page.locator("main h1")).toBeVisible();
+  }
+  expect((await request.get("/not-a-real-page")).status()).toBe(404);
+  expect((await request.get("/sitemap.xml")).status()).toBe(200);
+  expect((await request.get("/robots.txt")).status()).toBe(200);
+});
+for (const width of [360, 390, 768, 1440])
+  test(`responsive layout at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    const boxes = await page.locator(".cell").evaluateAll((c) =>
+      c.map((e) => {
+        const b = e.getBoundingClientRect();
+        return [b.width, b.height];
+      }),
+    );
+    for (const box of boxes) {
+      expect(Math.abs(box[0] - boxes[0][0])).toBeLessThan(1);
+      expect(Math.abs(box[1] - boxes[0][1])).toBeLessThan(1);
+    }
+    for (const link of await page.locator(".cell-link").all()) {
+      const box = await link.boundingBox();
+      expect(box.width).toBeGreaterThan(44);
+      expect(box.height).toBeGreaterThan(44);
+    }
+    await page.screenshot({
+      path: `test-results/home-${width}.png`,
+      fullPage: true,
+    });
+  });
+test("touch reveals descriptions and unlinked cells toggle", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    viewport: { width: 390, height: 844 },
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator(".hyrax .details")).toHaveCSS("opacity", "1");
+  await page.locator(".pavilion button").tap();
+  await expect(page.locator(".pavilion button")).toHaveAttribute(
+    "aria-expanded",
+    "true",
+  );
+  await context.close();
+});
