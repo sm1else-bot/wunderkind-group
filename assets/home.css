@@ -65,9 +65,6 @@ footer {
   }
 }
 @media (max-width: 700px) {
-  .destination {
-    display: none;
-  }
   header {
     height: 96px;
   }
@@ -90,6 +87,26 @@ footer {
   }
   footer {
     padding: 18px 0;
+  }
+}
+@media (max-width: 700px), (hover: none) {
+  .destination {
+    display: none;
+  }
+  .portfolio .brand-artwork {
+    filter: grayscale(0);
+  }
+  .portfolio .brand-image.mono {
+    filter: none;
+  }
+  .portfolio .brand-image.color {
+    opacity: 1;
+  }
+  .portfolio .cell .identity {
+    color: var(--brand, #202124);
+  }
+  .portfolio .aether-wordmark {
+    color: #b52224;
   }
 }
 
