@@ -46,6 +46,9 @@ footer {
   filter: invert(1);
   mix-blend-mode: multiply;
 }
+.hyrax .brand-image {
+  mix-blend-mode: multiply;
+}
 .cell.is-open .brand-image.color {
   opacity: 1;
 }

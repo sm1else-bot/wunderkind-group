@@ -42,12 +42,12 @@
       "hyrax.one"
     ],
     "logo": {
-      "src": null,
+      "src": "/assets/brands/hyrax/hyrax-one.png",
       "colorSrc": null,
       "widthPercent": 80,
-      "heightPercent": 55,
+      "heightPercent": 86,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 4
     }
   },
   {
