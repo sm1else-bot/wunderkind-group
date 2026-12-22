@@ -500,3 +500,28 @@ footer span:nth-child(2) {
     opacity: 1;
   }
 }
+.info.about {
+  display: block;
+  max-width: 800px;
+  margin-inline: auto;
+  padding: 40px 0 64px;
+}
+.info.about .info-body {
+  max-width: none;
+  padding-top: 0;
+}
+.info.about h1 {
+  margin-bottom: 32px;
+}
+.info.about p {
+  font-size: 20px;
+  line-height: 1.6;
+}
+@media (max-width: 700px) {
+  .info.about {
+    padding: 32px 0 48px;
+  }
+  .info.about p {
+    font-size: 18px;
+  }
+}
