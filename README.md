@@ -31,12 +31,12 @@ Tests cover exact portfolio order and links, keyboard and touch interaction, res
 
 ## Hosting
 
-Netlify site: `wunderkind-group`. Private source repository: `sm1else-bot/wunderkind-group`. `netlify.toml` defines the build, publish directory and security headers. Publishing is manual: build and test, then use `netlify deploy --prod --dir dist` when authorized. Git pushes alone do not publish.
+Production is migrating to GitHub Pages from the `master` branch of `sm1else-bot/wunderkind-group`. The repository is public temporarily, as explicitly requested, while GitHub Education approval is pending. Once GitHub Pro is active, verify private-repository Pages eligibility before changing visibility back.
 
-Production: https://wunderkind.group. DNS remains hosted at Porkbun, with its original nameservers unchanged. The apex ALIAS points to `apex-loadbalancer.netlify.com`; `www` is a CNAME to `wunderkind-group.netlify.app`. The parking records were replaced in Porkbun. Netlify issued a valid certificate for both hostnames. HTTP and HTTPS www redirect to https://wunderkind.group.
+`.github/workflows/pages.yml` builds and runs the browser/accessibility tests, then publishes `dist/`. Pushes to `master` publish automatically. Pages' custom domain is `wunderkind.group`, configured through GitHub's repository settings. DNS stays at Porkbun: apex ALIAS and www CNAME point to `sm1else-bot.github.io`.
 
-Verified on 2026-12-22: HTTPS homepage returns 200, redirects return 301, and all 13 browser and accessibility tests pass against the custom domain. The Netlify fallback remains https://wunderkind-group.netlify.app.
+The site carries its content security and referrer policies in HTML metadata. GitHub Pages does not apply `netlify.toml` response headers. The old Netlify project is retained for rollback; Netlify deployment credits currently block new publishes there.
 
 ## Pending content
 
-Portfolio assets are still pending for Volition Labs, VersionCode and Chennai.one. Pavilion and Aether use the requested self-hosted typography; the other supplied or repository-sourced brands are installed. The recruitment portal URL and public contact details remain unset. About copy is limited to the supplied company positioning and portfolio categories. The minimal Lostnfound page remains unchanged; its separate lighthouse setting and catalogue can be configured later.
+A portfolio asset is still pending for Chennai.one. Pavilion and Aether use the requested self-hosted typography; the other supplied or repository-sourced brands are installed. The recruitment portal URL and public contact details remain unset. About copy is supplied by the owner. The minimal Lostnfound page remains unchanged; its separate lighthouse setting and catalogue can be configured later.
