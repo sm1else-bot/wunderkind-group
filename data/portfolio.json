@@ -126,8 +126,8 @@
     "logo": {
       "src": "/assets/brands/versioncode/versioncode-light.svg",
       "colorSrc": "/assets/brands/versioncode/versioncode-light.svg",
-      "widthPercent": 86,
-      "heightPercent": 55,
+      "widthPercent": 73.1,
+      "heightPercent": 46.75,
       "offsetX": 0,
       "offsetY": 0,
       "markup": null
@@ -192,8 +192,8 @@
     "logo": {
       "src": "/assets/brands/bizzi/bizzi.png",
       "colorSrc": null,
-      "widthPercent": 86,
-      "heightPercent": 65,
+      "widthPercent": 73.1,
+      "heightPercent": 55.25,
       "offsetX": 0,
       "offsetY": 0,
       "markup": null
