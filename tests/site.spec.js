@@ -2,6 +2,79 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 const entries = JSON.parse(readFileSync("data/portfolio.json", "utf8"));
+test("Aether uses the requested self-hosted Fredoka composition", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const mark = page.locator(".aether-wordmark");
+  await expect(mark.locator(":scope > div").nth(0)).toHaveText("aether");
+  await expect(mark.locator(":scope > div").nth(1)).toHaveText("rootaudio");
+  await expect(mark).toHaveCSS("font-weight", "600");
+  await expect(mark).toHaveCSS("font-family", "Fredoka, sans-serif");
+  await expect(mark).toHaveCSS("letter-spacing", "-1.76px");
+  await expect(mark).toHaveCSS("line-height", "37.4px");
+  await expect(mark.locator(".aether-audio")).toHaveCSS("font-size", "14.52px");
+  await expect(mark.locator(".aether-audio")).toHaveCSS(
+    "vertical-align",
+    "baseline",
+  );
+  expect(
+    await page.evaluate(
+      () => [...document.fonts].find((f) => f.family === "Fredoka").status,
+    ),
+  ).toBe("loaded");
+  await expect(mark).toHaveCSS("color", "rgb(0, 0, 0)");
+  await page.locator(".aether button").hover();
+  await expect(mark).toHaveCSS("color", "rgb(181, 34, 36)");
+});
+test("image brands are monochrome until hover or keyboard focus", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const id of [
+    "alumn",
+    "commonstate",
+    "pocketpixels",
+    "additionalwork",
+    "bizzi",
+  ]) {
+    const artwork = page.locator(`.${id} .brand-artwork`);
+    const link = page.locator(`.${id} .cell-link`);
+    await expect(artwork).toHaveCSS("filter", "grayscale(1)");
+    await link.hover();
+    await expect(artwork).toHaveCSS("filter", "grayscale(0)");
+    await page.locator("header").hover();
+    await expect(artwork).toHaveCSS("filter", "grayscale(1)");
+    await link.focus();
+    await expect(artwork).toHaveCSS("filter", "grayscale(0)");
+    await link.blur();
+  }
+});
+test("supplied image assets load without placeholder wordmarks", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const id of [
+    "lostnfound",
+    "hyrax",
+    "commonstate",
+    "pocketpixels",
+    "additionalwork",
+    "bizzi",
+  ]) {
+    const image = page.locator(`.${id} .identity img`);
+    expect(await image.evaluate((e) => e.complete && e.naturalWidth > 0)).toBe(
+      true,
+    );
+    await expect(page.locator(`.${id} .identity span`)).toHaveCount(0);
+  }
+  await expect(page.locator(".commonstate .cell-link")).toHaveAttribute(
+    "href",
+    "https://commonstate.dev",
+  );
+  await expect(page.locator(".pocketpixels .details p")).toHaveCount(0);
+});
 test("homepage contains only header, portfolio and copyright", async ({
   page,
 }) => {
