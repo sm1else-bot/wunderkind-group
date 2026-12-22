@@ -174,17 +174,17 @@ button:focus-visible {
   color: var(--brand, #20211f);
 }
 .pavilion {
-  --brand: #686b49;
+  --brand: #236b35;
 }
 .pavilion .identity {
-  font-family: Georgia, serif;
-  letter-spacing: 3px;
-  font-size: 13px;
-  line-height: 1.7;
-}
-.pavilion .identity span:last-child {
-  font-size: 20px;
-  letter-spacing: 2px;
+  font-family: "Graduate", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  font-style: normal;
+  font-synthesis: none;
+  letter-spacing: normal;
+  line-height: 1;
+  color: #000000;
 }
 .lostnfound {
   --brand: #a84536;
