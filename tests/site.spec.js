@@ -2,6 +2,53 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 const entries = JSON.parse(readFileSync("data/portfolio.json", "utf8"));
+test("homepage contains only header, portfolio and copyright", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.locator(".index, .directory-label, .directory-note, main h1"),
+  ).toHaveCount(0);
+  await expect(page.locator("main > *")).toHaveCount(1);
+  await expect(page.locator("main > .portfolio")).toHaveCount(1);
+  await expect(page.locator("footer")).toHaveText(
+    "© 2026 The Wunderkind Group",
+  );
+  expect(
+    await page.evaluate(
+      () => getComputedStyle(document.documentElement).backgroundColor,
+    ),
+  ).toBe("rgb(255, 255, 255)");
+});
+for (const [width, height] of [
+  [1366, 768],
+  [1440, 900],
+  [1536, 864],
+]) {
+  test(`complete four-column directory fits ${width} × ${height}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const grid = page.locator(".portfolio");
+    expect(
+      (
+        await grid.evaluate((e) => getComputedStyle(e).gridTemplateColumns)
+      ).split(" "),
+    ).toHaveLength(4);
+    const cell = await page.locator(".cell").first().boundingBox();
+    expect(cell.height / (cell.width / 1.19)).toBeCloseTo(0.75, 2);
+    expect(
+      await page
+        .locator("footer")
+        .evaluate((e) => e.getBoundingClientRect().bottom),
+    ).toBeLessThanOrEqual(height);
+    await page.screenshot({
+      path: `test-results/compact-${width}.png`,
+      fullPage: true,
+    });
+  });
+}
 test("pages meet automated accessibility checks", async ({ page }) => {
   for (const route of ["/", "/about", "/careers", "/contact", "/lostnfound"]) {
     await page.goto(route);

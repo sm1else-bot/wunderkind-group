@@ -16,7 +16,7 @@ Open http://127.0.0.1:4173. `dist/` is the complete deployable website.
 
 - `data/portfolio.json`: twelve approved portfolio entries in display order. Null URLs intentionally produce no links. PocketPixels intentionally has no description.
 - `data/site.json`: editable About text, canonical origin, recruitment URL, contact email, and empty Lostnfound catalogue.
-- `assets/brands/<id>/`: approved brand assets. Add `logo` and optional `colorLogo` paths to an entry. Proportions are preserved. Current text treatments are placeholders.
+- `assets/brands/<id>/`: approved brand assets. Set each entry's `logo.src` and optional `logo.colorSrc` paths. `widthPercent`, `heightPercent`, `offsetX` and `offsetY` provide individual optical adjustments. Proportions are preserved. Current text treatments are placeholders.
 - Lostnfound lighthouse: set `lostnfound.logo` to the approved asset path. No replacement lighthouse has been invented.
 - Lostnfound releases: `{"title":"...","artist":"...","artwork":"/assets/brands/lostnfound/...","links":[{"label":"...","url":"https://..."}]}`. No releases supplied or invented.
 

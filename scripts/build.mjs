@@ -12,17 +12,18 @@ const esc = (s) =>
 const destination = (url) =>
   url.startsWith("/") ? "View label" : new URL(url).hostname;
 const mark = (p) =>
-  p.logo
-    ? `<img class="brand-image${p.colorLogo ? " mono" : ""}" src="${esc(p.logo)}" alt="" width="260" height="100">${p.colorLogo ? `<img class="brand-image color" src="${esc(p.colorLogo)}" alt="" width="260" height="100">` : ""}`
+  p.logo.src
+    ? `<div class="brand-artwork"><img class="brand-image${p.logo.colorSrc ? " mono" : ""}" src="${esc(p.logo.src)}" alt="" width="260" height="100">${p.logo.colorSrc ? `<img class="brand-image color" src="${esc(p.logo.colorSrc)}" alt="" width="260" height="100">` : ""}</div>`
     : p.mark.map((t) => `<span>${esc(t)}</span>`).join("");
 const cards = portfolio
   .map(
-    (p, i) =>
-      `<article class="cell ${p.id}"><span class="index" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><div class="identity" aria-hidden="true">${mark(p)}</div><div class="details"><div><h2>${esc(p.name)}</h2>${p.description ? `<p>${esc(p.description)}</p>` : ""}</div>${p.url ? `<span class="destination">${esc(destination(p.url))}<span aria-hidden="true">↗</span></span>` : ""}</div>${p.url ? `<a class="cell-link" href="${esc(p.url)}" aria-label="${esc(p.name)}${p.description ? " — " + esc(p.description) : ""} — ${esc(destination(p.url))}"></a>` : `<button class="cell-focus" aria-label="About ${esc(p.name)}" aria-expanded="false"></button>`}</article>`,
+    (p) =>
+      `<article class="cell ${p.id}${p.logo.src ? " has-asset" : ""}"><div class="identity" aria-hidden="true">${mark(p)}</div><div class="details"><div><h2>${esc(p.name)}</h2>${p.description ? `<p>${esc(p.description)}</p>` : ""}</div>${p.url ? `<span class="destination">${esc(destination(p.url))}<span aria-hidden="true">↗</span></span>` : ""}</div>${p.url ? `<a class="cell-link" href="${esc(p.url)}" aria-label="${esc(p.name)}${p.description ? " — " + esc(p.description) : ""} — ${esc(destination(p.url))}"></a>` : `<button class="cell-focus" aria-label="About ${esc(p.name)}" aria-expanded="false"></button>`}</article>`,
   )
   .join("");
 function page(title, description, content, path = "/", label = "") {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${site.origin}${path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${site.origin}${path}"><meta name="theme-color" content="#f9f9f6"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"><script src="/assets/site.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header><a class="wordmark" href="/">wunderkind<span> GROUP</span></a><nav aria-label="Main navigation">${["About", "Careers", "Contact"].map((n) => `<a href="/${n.toLowerCase()}"${label === n ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav></header>${content}<footer><a href="/">The Wunderkind Group</a><span>Independent by design.</span><span>© ${new Date().getFullYear()}</span></footer></div></body></html>`;
+  const home = path === "/";
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${site.origin}${path}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:type" content="website"><meta property="og:url" content="${site.origin}${path}"><meta name="theme-color" content="${home ? "#ffffff" : "#f9f9f6"}"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">${home ? '<link rel="stylesheet" href="/assets/home.css"><link rel="stylesheet" href="/assets/brand-layout.css">' : ""}<script src="/assets/site.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><div class="shell"><header><a class="wordmark" href="/">wunderkind<span> GROUP</span></a><nav aria-label="Main navigation">${["About", "Careers", "Contact"].map((n) => `<a href="/${n.toLowerCase()}"${label === n ? ' aria-current="page"' : ""}>${n}</a>`).join("")}</nav></header>${content}<footer>${home ? "© 2026 The Wunderkind Group" : `<a href="/">The Wunderkind Group</a><span>Independent by design.</span><span>© ${new Date().getFullYear()}</span>`}</footer></div></body></html>`;
 }
 const info = (label, body) =>
   `<main id="main" class="info"><div class="page-label">The Wunderkind Group / ${label}</div><div class="info-body"><h1>${label}</h1>${body}</div></main>`;
@@ -30,7 +31,7 @@ const pages = {
   "/": page(
     "The Wunderkind Group",
     "A venture studio evolving into a diversified holding company.",
-    `<main id="main"><div class="directory-label"><h1>Our portfolio</h1><span>Ventures & initiatives</span></div><section class="portfolio" aria-label="Portfolio directory">${cards}</section><div class="directory-note"><span>A group of independent pursuits.</span><span>Technology · Research · Culture</span></div></main>`,
+    `<main id="main"><section class="portfolio" aria-label="Portfolio directory">${cards}</section></main>`,
   ),
   "/about": page(
     "About — The Wunderkind Group",
@@ -80,6 +81,15 @@ const pages = {
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await cp("assets", "dist/assets", { recursive: true });
+await writeFile(
+  "dist/assets/brand-layout.css",
+  portfolio
+    .map(
+      (p) =>
+        `.cell.${p.id} .brand-artwork { --logo-width: ${Number(p.logo.widthPercent)}%; --logo-height: ${Number(p.logo.heightPercent)}%; --logo-x: ${Number(p.logo.offsetX)}px; --logo-y: ${Number(p.logo.offsetY)}px; }`,
+    )
+    .join("\n"),
+);
 for (const [path, html] of Object.entries(pages)) {
   const file =
     path === "/"

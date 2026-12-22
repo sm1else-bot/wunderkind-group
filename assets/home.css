@@ -1,0 +1,71 @@
+html {
+  background: #ffffff;
+}
+header {
+  height: 100px;
+}
+.portfolio {
+  border-top: 0;
+}
+.cell {
+  /* 25% shorter than the original 1.19 aspect ratio. */
+  aspect-ratio: 1.5866667;
+}
+.identity {
+  inset: 20% 10%;
+}
+footer {
+  border-top: 0;
+  padding: 20px 0;
+}
+.has-asset .identity {
+  inset: 0;
+  width: auto;
+  margin: 0;
+  align-items: center;
+}
+.brand-artwork {
+  position: relative;
+  width: var(--logo-width, 80%);
+  height: var(--logo-height, 55%);
+  transform: translate(var(--logo-x, 0px), var(--logo-y, 0px));
+}
+.brand-artwork .brand-image {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.cell.is-open .brand-image.color {
+  opacity: 1;
+}
+@media (min-width: 1600px) {
+  .cell {
+    aspect-ratio: 1.7333333;
+  }
+}
+@media (max-width: 1050px) {
+  .cell {
+    aspect-ratio: 1.1;
+  }
+  .details {
+    gap: 6px;
+  }
+}
+@media (max-width: 700px) {
+  header {
+    height: 96px;
+  }
+  /* Preserve room for the always-visible touch descriptions. */
+  .cell {
+    aspect-ratio: 0.82;
+  }
+  .identity {
+    inset: 18% 8% 40%;
+  }
+  .has-asset .identity {
+    inset: 0 0 30%;
+  }
+  footer {
+    padding: 18px 0;
+  }
+}
