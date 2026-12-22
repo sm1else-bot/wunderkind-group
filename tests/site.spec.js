@@ -5,6 +5,38 @@ const entries = JSON.parse(readFileSync("data/portfolio.json", "utf8"));
 const colorPreview =
   JSON.parse(readFileSync("data/site.json", "utf8")).portfolioColorPreview ===
   true;
+test("touch screens keep brand colours visible and hide destination labels", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    baseURL: process.env.TEST_URL || "http://127.0.0.1:4173",
+  });
+  const page = await context.newPage();
+  for (const width of [390, 844]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    for (const id of [
+      "alumn",
+      "commonstate",
+      "pocketpixels",
+      "additionalwork",
+      "bizzi",
+    ])
+      await expect(page.locator(`.${id} .brand-artwork`)).toHaveCSS(
+        "filter",
+        "grayscale(0)",
+      );
+    await expect(page.locator(".chennai .color")).toHaveCSS("opacity", "1");
+    await expect(page.locator(".aether-wordmark")).toHaveCSS(
+      "color",
+      "rgb(181, 34, 36)",
+    );
+    for (const destination of await page.locator(".destination").all())
+      await expect(destination).toBeHidden();
+  }
+  await context.close();
+});
 test("mouse clicks do not pin portfolio hover states", async ({ page }) => {
   await page.goto("/");
   const button = page.locator(".pavilion button");

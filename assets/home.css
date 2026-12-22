@@ -93,7 +93,7 @@ footer {
   .destination {
     display: none;
   }
-  .portfolio .brand-artwork {
+  .portfolio .cell .brand-artwork {
     filter: grayscale(0);
   }
   .portfolio .brand-image.mono {
