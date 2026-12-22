@@ -58,15 +58,12 @@
     "name": "Volition Labs",
     "description": "Foundational AI research.",
     "url": null,
-    "mark": [
-      "VOLITION",
-      "LABS"
-    ],
+    "mark": [],
     "logo": {
-      "src": null,
-      "colorSrc": null,
+      "src": "/assets/brands/volition/volition-light.svg",
+      "colorSrc": "/assets/brands/volition/volition-light.svg",
       "widthPercent": 80,
-      "heightPercent": 55,
+      "heightPercent": 65,
       "offsetX": 0,
       "offsetY": 0,
       "markup": null

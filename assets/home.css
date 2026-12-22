@@ -78,6 +78,10 @@ footer {
   .has-asset .identity {
     inset: 0 0 30%;
   }
+  .volition .brand-artwork {
+    width: 90%;
+    height: 95%;
+  }
   footer {
     padding: 18px 0;
   }
@@ -205,6 +209,11 @@ footer {
   );
 }
 @media (min-width: 701px) {
+  .volition:hover .identity,
+  .volition:focus-within .identity,
+  .volition.is-open .identity {
+    transform: translateY(-20px);
+  }
   .additionalwork:hover .identity,
   .additionalwork:focus-within .identity,
   .additionalwork.is-open .identity {
