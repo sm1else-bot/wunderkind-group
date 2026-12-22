@@ -1,0 +1,7 @@
+{
+  "name": "wunderkind-group",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node scripts/build.mjs", "test": "node --test", "dev": "node scripts/serve.mjs" },
+  "engines": { "node": ">=20" }
+}

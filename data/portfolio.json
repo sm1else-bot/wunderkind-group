@@ -1,0 +1,14 @@
+[
+  {"id":"pavilion","name":"Project Pavilion","description":"Stealth technology venture.","url":null,"mark":["PROJECT","PAVILION"]},
+  {"id":"lostnfound","name":"Lostnfound","description":"Independent record label.","url":"/lostnfound","mark":["lostnfound"]},
+  {"id":"hyrax","name":"Hyrax.One","description":"Local-first software and consulting.","url":"https://hyrax.one","mark":["hyrax.one"]},
+  {"id":"volition","name":"Volition Labs","description":"Foundational AI research.","url":null,"mark":["VOLITION","LABS"]},
+  {"id":"alumn","name":"Alumn.fyi","description":"Transparency initiative.","url":"https://alumn.fyi","mark":["alumn.fyi"]},
+  {"id":"aether","name":"Aether Root Audio","description":"DSP, audio plugins and music production software.","url":null,"mark":["AETHER ROOT","AUDIO"]},
+  {"id":"commonstate","name":"Commonstate","description":"","url":"https://commonstate.dev","mark":["commonstate"]},
+  {"id":"versioncode","name":"VersionCode","description":"Recruitment technology.","url":"https://version.co.de","mark":["VersionCode"]},
+  {"id":"chennai","name":"Chennai.one","description":"Civic initiative with media and tourism ambitions.","url":"https://chennai.one","mark":["chennai.one"]},
+  {"id":"pocketpixels","name":"PocketPixels","description":"","url":"https://pocketpixels.org","mark":["Pocket","Pixels"]},
+  {"id":"additionalwork","name":"Additional Work Inc.","description":"Independent games and software studio.","url":"https://additionalwork.quest","mark":["Additional","Work Inc."]},
+  {"id":"bizzi","name":"BIZZI","description":"Prelaunch nightlife technology venture.","url":"https://bizzi.nyc","mark":["BIZZI"]}
+]
