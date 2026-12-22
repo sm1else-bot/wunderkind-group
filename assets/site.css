@@ -215,23 +215,6 @@ button:focus-visible {
   letter-spacing: 8px;
   padding-left: 5px;
 }
-.aether {
-  --brand: #86613c;
-}
-.aether .identity {
-  font:
-    16px Georgia,
-    serif;
-  letter-spacing: 2px;
-  line-height: 1.8;
-}
-.aether .identity span:last-child {
-  font:
-    9px Arial,
-    sans-serif;
-  letter-spacing: 6px;
-  padding-left: 5px;
-}
 .commonstate {
   --brand: #bf4b35;
 }

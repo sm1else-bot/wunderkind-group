@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Key only near-white pixels; saturated brand colours remain opaque. -->
+    <filter id="remove-white" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 1 0" result="red"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 1 0 0 0  0 1 0 0 0  0 1 0 0 0  0 0 0 1 0" result="green"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 1 0 0  0 0 1 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+      <feBlend in="red" in2="green" mode="darken" result="rg"/>
+      <feBlend in="rg" in2="blue" mode="darken" result="minimum"/>
+      <feComponentTransfer in="minimum" result="key">
+        <feFuncR type="linear" slope="-32" intercept="31"/>
+        <feFuncG type="linear" slope="-32" intercept="31"/>
+        <feFuncB type="linear" slope="-32" intercept="31"/>
+      </feComponentTransfer>
+      <feColorMatrix in="key" type="luminanceToAlpha" result="mask"/>
+      <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+    </filter>
+  </defs>
+</svg>

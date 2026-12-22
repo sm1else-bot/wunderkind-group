@@ -39,4 +39,4 @@ Verified on 2026-12-22: HTTPS homepage returns 200, redirects return 301, and al
 
 ## Pending content
 
-Approved logos (including the original Lostnfound lighthouse), recruitment portal URL and public contact details. About copy is limited to the supplied company positioning and portfolio categories. All current brand treatments are temporary typography.
+Portfolio assets are still pending for Volition Labs, VersionCode and Chennai.one. Pavilion and Aether use the requested self-hosted typography; the other supplied or repository-sourced brands are installed. The recruitment portal URL and public contact details remain unset. About copy is limited to the supplied company positioning and portfolio categories. The minimal Lostnfound page remains unchanged; its separate lighthouse setting and catalogue can be configured later.
