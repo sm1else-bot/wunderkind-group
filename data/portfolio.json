@@ -4,7 +4,9 @@
     "name": "Project Pavilion",
     "description": "Stealth technology venture.",
     "url": null,
-    "mark": ["PAVILION"],
+    "mark": [
+      "PAVILION"
+    ],
     "logo": {
       "src": null,
       "colorSrc": null,
@@ -20,7 +22,9 @@
     "name": "Lostnfound",
     "description": "Independent record label.",
     "url": "/lostnfound",
-    "mark": ["lostnfound"],
+    "mark": [
+      "lostnfound"
+    ],
     "logo": {
       "src": "/assets/brands/lostnfound/lighthouse.png",
       "colorSrc": null,
@@ -36,7 +40,9 @@
     "name": "Hyrax.One",
     "description": "Local-first software and consulting.",
     "url": "https://hyrax.one",
-    "mark": ["hyrax.one"],
+    "mark": [
+      "hyrax.one"
+    ],
     "logo": {
       "src": "/assets/brands/hyrax/hyrax-one.png",
       "colorSrc": null,
@@ -52,7 +58,10 @@
     "name": "Volition Labs",
     "description": "Foundational AI research.",
     "url": null,
-    "mark": ["VOLITION", "LABS"],
+    "mark": [
+      "VOLITION",
+      "LABS"
+    ],
     "logo": {
       "src": null,
       "colorSrc": null,
@@ -116,11 +125,11 @@
     "name": "VersionCode",
     "description": "Recruitment technology.",
     "url": "https://version.co.de",
-    "mark": ["VersionCode"],
+    "mark": [],
     "logo": {
-      "src": null,
-      "colorSrc": null,
-      "widthPercent": 80,
+      "src": "/assets/brands/versioncode/versioncode-light.svg",
+      "colorSrc": "/assets/brands/versioncode/versioncode-light.svg",
+      "widthPercent": 86,
       "heightPercent": 55,
       "offsetX": 0,
       "offsetY": 0,
@@ -132,7 +141,9 @@
     "name": "Chennai.one",
     "description": "Civic initiative with media and tourism ambitions.",
     "url": "https://chennai.one",
-    "mark": ["chennai.one"],
+    "mark": [
+      "chennai.one"
+    ],
     "logo": {
       "src": null,
       "colorSrc": null,
