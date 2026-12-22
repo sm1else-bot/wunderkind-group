@@ -120,3 +120,11 @@ footer {
   align-items: center;
   justify-content: center;
 }
+.alumn .brand-lockup {
+  filter: grayscale(1);
+}
+.alumn:hover .brand-lockup,
+.alumn:focus-within .brand-lockup,
+.alumn.is-open .brand-lockup {
+  filter: grayscale(0);
+}
