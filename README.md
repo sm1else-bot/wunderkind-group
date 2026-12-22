@@ -33,9 +33,9 @@ Tests cover exact portfolio order and links, keyboard and touch interaction, res
 
 Netlify site: `wunderkind-group`. Private source repository: `sm1else-bot/wunderkind-group`. `netlify.toml` defines the build, publish directory and security headers. Publishing is manual: build and test, then use `netlify deploy --prod --dir dist` when authorized. Git pushes alone do not publish.
 
-The intended canonical domain is `wunderkind.group`. Its DNS is currently hosted at Porkbun and must point to this Netlify site before that domain can serve it with a valid certificate. Do not assume the Netlify hostname proves custom-domain activation.
+Production: https://wunderkind.group. DNS remains hosted at Porkbun, with its original nameservers unchanged. The apex ALIAS points to `apex-loadbalancer.netlify.com`; `www` is a CNAME to `wunderkind-group.netlify.app`. The parking records were replaced in Porkbun. Netlify issued a valid certificate for both hostnames. HTTP and HTTPS www redirect to https://wunderkind.group.
 
-Deployed and browser-tested at https://wunderkind-group.netlify.app. The domain is attached in Netlify. At Porkbun, replace the apex parking records with an ALIAS for `@` pointing to `apex-loadbalancer.netlify.com`, and set `www` to a CNAME pointing to `wunderkind-group.netlify.app`. Preserve unrelated mail and verification records. See [Netlify's external DNS instructions](https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/). Porkbun access is not connected to this workspace, so these records have not been changed.
+Verified on 2026-12-22: HTTPS homepage returns 200, redirects return 301, and all 13 browser and accessibility tests pass against the custom domain. The Netlify fallback remains https://wunderkind-group.netlify.app.
 
 ## Pending content
 
