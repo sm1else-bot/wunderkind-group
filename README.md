@@ -31,11 +31,11 @@ Tests cover exact portfolio order and links, keyboard and touch interaction, res
 
 ## Hosting
 
-Production is migrating to GitHub Pages from the `master` branch of `sm1else-bot/wunderkind-group`. The repository is public temporarily, as explicitly requested, while GitHub Education approval is pending. Once GitHub Pro is active, verify private-repository Pages eligibility before changing visibility back.
+Production is hosted on GitHub Pages from the `master` branch of `sm1else-bot/wunderkind-group`. The repository is public temporarily, as explicitly requested, while GitHub Education approval is pending. Once GitHub Pro is active, verify private-repository Pages eligibility before changing visibility back.
 
 `.github/workflows/pages.yml` builds and runs the browser/accessibility tests, then publishes `dist/`. Pushes to `master` publish automatically. Pages' custom domain is `wunderkind.group`, configured through GitHub's repository settings. DNS stays at Porkbun: apex ALIAS and www CNAME point to `sm1else-bot.github.io`.
 
-The site carries its content security and referrer policies in HTML metadata. GitHub Pages does not apply `netlify.toml` response headers. The old Netlify project is retained for rollback; Netlify deployment credits currently block new publishes there.
+The site carries its content security and referrer policies in HTML metadata. GitHub Pages does not apply `netlify.toml` response headers. The old Netlify project is retained for rollback; Netlify deployment credits currently block new publishes there. GitHub Pages HTTPS is enabled for the apex and www domains. All 19 browser and accessibility checks passed against https://wunderkind.group after migration, including mouse, keyboard and touch dismissal. Both pending Aether hover clearance and persistent-hover fixes are included.
 
 ## Pending content
 
