@@ -13,6 +13,6 @@ Add approved files in `assets/brands/<portfolio-id>/`. Every entry in `data/port
 }
 ```
 
-Set `src` to the absolute site path of an approved SVG or raster image. Optionally set `colorSrc` to its colour variant, shown on hover, focus and touch activation. Size values define a containing box within the cell, in percent; offsets are pixels for optical adjustment. Original proportions are preserved with `object-fit: contain`. Keep `src` null to retain the existing temporary wordmark. No approved portfolio logo assets are currently present.
+Set `src` to the absolute site path of an approved SVG or raster image. Optionally set `colorSrc` to its colour variant, shown on hover, focus and touch activation. Size values define a containing box within the cell, in percent; offsets are pixels for optical adjustment. Original proportions are preserved with `object-fit: contain`. Keep `src` null to retain the existing wordmark. Lostnfound uses the supplied lighthouse PNG, inverted in CSS for the white homepage. Pavilion uses the requested self-hosted Graduate wordmark. Other portfolio image assets remain pending.
 
 For Lostnfound, set data/site.json lostnfound.logo to the approved lighthouse asset. No replacement lighthouse has been drawn.
