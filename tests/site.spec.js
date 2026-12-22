@@ -2,6 +2,9 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 const entries = JSON.parse(readFileSync("data/portfolio.json", "utf8"));
+const colorPreview =
+  JSON.parse(readFileSync("data/site.json", "utf8")).portfolioColorPreview ===
+  true;
 test("mouse clicks do not pin portfolio hover states", async ({ page }) => {
   await page.goto("/");
   const button = page.locator(".pavilion button");
@@ -76,11 +79,14 @@ test("Aether uses the requested self-hosted Fredoka composition", async ({
       () => [...document.fonts].find((f) => f.family === "Fredoka").status,
     ),
   ).toBe("loaded");
-  await expect(mark).toHaveCSS("color", "rgb(0, 0, 0)");
+  await expect(mark).toHaveCSS(
+    "color",
+    colorPreview ? "rgb(181, 34, 36)" : "rgb(0, 0, 0)",
+  );
   await page.locator(".aether button").hover();
   await expect(mark).toHaveCSS("color", "rgb(181, 34, 36)");
 });
-test("image brands are monochrome until hover or keyboard focus", async ({
+test("image brands respect the colour preview toggle and interaction states", async ({
   page,
 }) => {
   await page.goto("/");
@@ -93,11 +99,17 @@ test("image brands are monochrome until hover or keyboard focus", async ({
   ]) {
     const artwork = page.locator(`.${id} .brand-artwork`);
     const link = page.locator(`.${id} .cell-link`);
-    await expect(artwork).toHaveCSS("filter", "grayscale(1)");
+    await expect(artwork).toHaveCSS(
+      "filter",
+      colorPreview ? "grayscale(0)" : "grayscale(1)",
+    );
     await link.hover();
     await expect(artwork).toHaveCSS("filter", "grayscale(0)");
     await page.locator("header").hover();
-    await expect(artwork).toHaveCSS("filter", "grayscale(1)");
+    await expect(artwork).toHaveCSS(
+      "filter",
+      colorPreview ? "grayscale(0)" : "grayscale(1)",
+    );
     await link.focus();
     await expect(artwork).toHaveCSS("filter", "grayscale(0)");
     await link.blur();

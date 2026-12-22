@@ -1,0 +1,16 @@
+/* Temporary preview. Disable portfolioColorPreview in data/site.json to revert. */
+.portfolio .brand-artwork {
+  filter: grayscale(0);
+}
+.portfolio .brand-image.mono {
+  filter: none;
+}
+.portfolio .brand-image.color {
+  opacity: 1;
+}
+.portfolio .cell .identity {
+  color: var(--brand, #202124);
+}
+.portfolio .aether-wordmark {
+  color: #b52224;
+}
