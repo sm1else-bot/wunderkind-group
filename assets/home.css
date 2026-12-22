@@ -126,11 +126,16 @@ footer {
 .alumn .brand-lockup {
   filter: grayscale(1);
 }
-.alumn:hover .brand-lockup,
-.alumn:focus-within .brand-lockup,
+.alumn:has(:focus-visible) .brand-lockup,
 .alumn.is-open .brand-lockup {
   filter: grayscale(0);
 }
+@media (hover: hover) {
+  .alumn:hover .brand-lockup {
+    filter: grayscale(0);
+  }
+}
+
 @font-face {
   font-family: "Fredoka";
   src: url("/assets/fonts/fredoka/Fredoka-Variable.ttf") format("truetype");
@@ -156,31 +161,41 @@ footer {
   letter-spacing: normal;
   vertical-align: baseline;
 }
-.aether:hover .aether-wordmark,
-.aether:focus-within .aether-wordmark,
+.aether:has(:focus-visible) .aether-wordmark,
 .aether.is-open .aether-wordmark {
   color: #b52224;
 }
+@media (hover: hover) {
+  .aether:hover .aether-wordmark {
+    color: #b52224;
+  }
+}
+
 .commonstate .brand-artwork,
 .pocketpixels .brand-artwork,
 .additionalwork .brand-artwork,
 .bizzi .brand-artwork {
   filter: grayscale(1);
 }
-.commonstate:hover .brand-artwork,
-.commonstate:focus-within .brand-artwork,
+.commonstate:has(:focus-visible) .brand-artwork,
 .commonstate.is-open .brand-artwork,
-.pocketpixels:hover .brand-artwork,
-.pocketpixels:focus-within .brand-artwork,
+.pocketpixels:has(:focus-visible) .brand-artwork,
 .pocketpixels.is-open .brand-artwork,
-.additionalwork:hover .brand-artwork,
-.additionalwork:focus-within .brand-artwork,
+.additionalwork:has(:focus-visible) .brand-artwork,
 .additionalwork.is-open .brand-artwork,
-.bizzi:hover .brand-artwork,
-.bizzi:focus-within .brand-artwork,
+.bizzi:has(:focus-visible) .brand-artwork,
 .bizzi.is-open .brand-artwork {
   filter: grayscale(0);
 }
+@media (hover: hover) {
+  .commonstate:hover .brand-artwork,
+  .pocketpixels:hover .brand-artwork,
+  .additionalwork:hover .brand-artwork,
+  .bizzi:hover .brand-artwork {
+    filter: grayscale(0);
+  }
+}
+
 .pocketpixels .brand-image {
   inset: 50% 0 auto;
   height: auto;
@@ -209,19 +224,33 @@ footer {
   );
 }
 @media (min-width: 701px) {
-  .aether:hover .identity,
-  .aether:focus-within .identity,
+  .aether:has(:focus-visible) .identity,
   .aether.is-open .identity {
     transform: translateY(-36px);
   }
-  .volition:hover .identity,
-  .volition:focus-within .identity,
+  @media (hover: hover) {
+    .aether:hover .identity {
+      transform: translateY(-36px);
+    }
+  }
+
+  .volition:has(:focus-visible) .identity,
   .volition.is-open .identity {
     transform: translateY(-20px);
   }
-  .additionalwork:hover .identity,
-  .additionalwork:focus-within .identity,
+  @media (hover: hover) {
+    .volition:hover .identity {
+      transform: translateY(-20px);
+    }
+  }
+
+  .additionalwork:has(:focus-visible) .identity,
   .additionalwork.is-open .identity {
     transform: translateY(-24px);
+  }
+  @media (hover: hover) {
+    .additionalwork:hover .identity {
+      transform: translateY(-24px);
+    }
   }
 }

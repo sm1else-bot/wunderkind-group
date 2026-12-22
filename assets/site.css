@@ -157,22 +157,38 @@ button:focus-visible {
 .cell-focus:focus-visible {
   outline-offset: -4px;
 }
-.cell:hover,
-.cell:focus-within,
+.cell:has(:focus-visible),
 .cell.is-open {
   background: #f1f4f8;
 }
-.cell:hover .details,
-.cell:focus-within .details,
+@media (hover: hover) {
+  .cell:hover {
+    background: #f1f4f8;
+  }
+}
+
+.cell:has(:focus-visible) .details,
 .cell.is-open .details {
   opacity: 1;
 }
-.cell:hover .identity,
-.cell:focus-within .identity,
+@media (hover: hover) {
+  .cell:hover .details {
+    opacity: 1;
+  }
+}
+
+.cell:has(:focus-visible) .identity,
 .cell.is-open .identity {
   transform: translateY(-8px);
   color: var(--brand, #202124);
 }
+@media (hover: hover) {
+  .cell:hover .identity {
+    transform: translateY(-8px);
+    color: var(--brand, #202124);
+  }
+}
+
 .pavilion {
   --brand: #236b35;
 }
@@ -281,10 +297,15 @@ button:focus-visible {
   position: absolute;
   opacity: 0;
 }
-.cell:hover .color,
-.cell:focus-within .color {
+.cell:has(:focus-visible) .color {
   opacity: 1;
 }
+@media (hover: hover) {
+  .cell:hover .color {
+    opacity: 1;
+  }
+}
+
 .directory-note {
   display: flex;
   justify-content: space-between;
@@ -440,11 +461,16 @@ footer span:nth-child(2) {
     inset: 18% 8% 40%;
     transform: scale(0.82);
   }
-  .cell:hover .identity,
-  .cell:focus-within .identity,
+  .cell:has(:focus-visible) .identity,
   .cell.is-open .identity {
     transform: scale(0.82) translateY(-4px);
   }
+  @media (hover: hover) {
+    .cell:hover .identity {
+      transform: scale(0.82) translateY(-4px);
+    }
+  }
+
   .details {
     opacity: 1;
     inset: auto 12px 13px;

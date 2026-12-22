@@ -2,6 +2,58 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 const entries = JSON.parse(readFileSync("data/portfolio.json", "utf8"));
+test("mouse clicks do not pin portfolio hover states", async ({ page }) => {
+  await page.goto("/");
+  const button = page.locator(".pavilion button");
+  await button.click();
+  await page.locator("header").hover();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".pavilion")).not.toHaveClass(/is-open/);
+  await expect(page.locator(".pavilion .details")).toHaveCSS("opacity", "0");
+  await expect(page.locator(".pavilion")).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+});
+test("touch details close on a second tap or outside tap", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({
+    hasTouch: true,
+    viewport: { width: 390, height: 844 },
+    baseURL: process.env.TEST_URL || "http://127.0.0.1:4173",
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  const button = page.locator(".pavilion button");
+  await button.tap();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await button.tap();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".pavilion")).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  await button.tap();
+  await page.locator("header").tap();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".pavilion")).toHaveCSS(
+    "background-color",
+    "rgba(0, 0, 0, 0)",
+  );
+  await context.close();
+});
+test("Escape dismisses keyboard-opened portfolio details", async ({ page }) => {
+  await page.goto("/");
+  for (let i = 0; i < 6; i++) await page.keyboard.press("Tab");
+  const button = page.locator(".pavilion button");
+  await expect(button).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator(".pavilion .details")).toHaveCSS("opacity", "0");
+});
 test("Aether uses the requested self-hosted Fredoka composition", async ({
   page,
 }) => {
