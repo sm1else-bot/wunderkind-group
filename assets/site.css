@@ -215,15 +215,6 @@ button:focus-visible {
   letter-spacing: 8px;
   padding-left: 5px;
 }
-.alumn {
-  --brand: #426c4b;
-}
-.alumn .identity {
-  font:
-    italic 32px Georgia,
-    serif;
-  letter-spacing: -1px;
-}
 .aether {
   --brand: #86613c;
 }

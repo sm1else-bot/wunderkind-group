@@ -4,16 +4,15 @@
     "name": "Project Pavilion",
     "description": "Stealth technology venture.",
     "url": null,
-    "mark": [
-      "PAVILION"
-    ],
+    "mark": ["PAVILION"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -21,16 +20,15 @@
     "name": "Lostnfound",
     "description": "Independent record label.",
     "url": "/lostnfound",
-    "mark": [
-      "lostnfound"
-    ],
+    "mark": ["lostnfound"],
     "logo": {
       "src": "/assets/brands/lostnfound/lighthouse.png",
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 86,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -38,16 +36,15 @@
     "name": "Hyrax.One",
     "description": "Local-first software and consulting.",
     "url": "https://hyrax.one",
-    "mark": [
-      "hyrax.one"
-    ],
+    "mark": ["hyrax.one"],
     "logo": {
       "src": "/assets/brands/hyrax/hyrax-one.png",
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 86,
       "offsetX": 0,
-      "offsetY": 4
+      "offsetY": 4,
+      "markup": null
     }
   },
   {
@@ -55,17 +52,15 @@
     "name": "Volition Labs",
     "description": "Foundational AI research.",
     "url": null,
-    "mark": [
-      "VOLITION",
-      "LABS"
-    ],
+    "mark": ["VOLITION", "LABS"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -73,16 +68,15 @@
     "name": "Alumn.fyi",
     "description": "Transparency initiative.",
     "url": "https://alumn.fyi",
-    "mark": [
-      "alumn.fyi"
-    ],
+    "mark": [],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": "assets/brands/alumn/wordmark.html"
     }
   },
   {
@@ -90,17 +84,15 @@
     "name": "Aether Root Audio",
     "description": "DSP, audio plugins and music production software.",
     "url": null,
-    "mark": [
-      "AETHER ROOT",
-      "AUDIO"
-    ],
+    "mark": ["AETHER ROOT", "AUDIO"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -108,16 +100,15 @@
     "name": "Commonstate",
     "description": "",
     "url": "https://commonstate.dev",
-    "mark": [
-      "commonstate"
-    ],
+    "mark": ["commonstate"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -125,16 +116,15 @@
     "name": "VersionCode",
     "description": "Recruitment technology.",
     "url": "https://version.co.de",
-    "mark": [
-      "VersionCode"
-    ],
+    "mark": ["VersionCode"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -142,16 +132,15 @@
     "name": "Chennai.one",
     "description": "Civic initiative with media and tourism ambitions.",
     "url": "https://chennai.one",
-    "mark": [
-      "chennai.one"
-    ],
+    "mark": ["chennai.one"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -159,17 +148,15 @@
     "name": "PocketPixels",
     "description": "",
     "url": "https://pocketpixels.org",
-    "mark": [
-      "Pocket",
-      "Pixels"
-    ],
+    "mark": ["Pocket", "Pixels"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -177,17 +164,15 @@
     "name": "Additional Work Inc.",
     "description": "Independent games and software studio.",
     "url": "https://additionalwork.quest",
-    "mark": [
-      "Additional",
-      "Work Inc."
-    ],
+    "mark": ["Additional", "Work Inc."],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   },
   {
@@ -195,16 +180,15 @@
     "name": "BIZZI",
     "description": "Prelaunch nightlife technology venture.",
     "url": "https://bizzi.nyc",
-    "mark": [
-      "BIZZI"
-    ],
+    "mark": ["BIZZI"],
     "logo": {
       "src": null,
       "colorSrc": null,
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0
+      "offsetY": 0,
+      "markup": null
     }
   }
 ]

@@ -83,3 +83,40 @@ footer {
     padding: 18px 0;
   }
 }
+
+@font-face {
+  font-family: Manrope;
+  src: url("/assets/brands/alumn/manrope-latin-wght-normal.woff2")
+    format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+.alumn .brand {
+  color: #191b24;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  font:
+    800 29px/1 Manrope,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.078em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.alumn .brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  margin-right: 9px;
+}
+.alumn .brand-dot {
+  display: inline;
+  color: #2848d9;
+}
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

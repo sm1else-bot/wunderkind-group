@@ -1,6 +1,13 @@
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
 const site = JSON.parse(await readFile("data/site.json", "utf8"));
+const brandMarkup = new Map(
+  await Promise.all(
+    portfolio
+      .filter((p) => p.logo.markup)
+      .map(async (p) => [p.id, await readFile(p.logo.markup, "utf8")]),
+  ),
+);
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -12,13 +19,15 @@ const esc = (s) =>
 const destination = (url) =>
   url.startsWith("/") ? "View label" : new URL(url).hostname;
 const mark = (p) =>
-  p.logo.src
-    ? `<div class="brand-artwork"><img class="brand-image${p.logo.colorSrc ? " mono" : ""}" src="${esc(p.logo.src)}" alt="" width="260" height="100">${p.logo.colorSrc ? `<img class="brand-image color" src="${esc(p.logo.colorSrc)}" alt="" width="260" height="100">` : ""}</div>`
-    : p.mark.map((t) => `<span>${esc(t)}</span>`).join("");
+  brandMarkup.has(p.id)
+    ? `<div class="brand-artwork brand-lockup">${brandMarkup.get(p.id)}</div>`
+    : p.logo.src
+      ? `<div class="brand-artwork"><img class="brand-image${p.logo.colorSrc ? " mono" : ""}" src="${esc(p.logo.src)}" alt="" width="260" height="100">${p.logo.colorSrc ? `<img class="brand-image color" src="${esc(p.logo.colorSrc)}" alt="" width="260" height="100">` : ""}</div>`
+      : p.mark.map((t) => `<span>${esc(t)}</span>`).join("");
 const cards = portfolio
   .map(
     (p) =>
-      `<article class="cell ${p.id}${p.logo.src ? " has-asset" : ""}"><div class="identity" aria-hidden="true">${mark(p)}</div><div class="details"><div><h2>${esc(p.name)}</h2>${p.description ? `<p>${esc(p.description)}</p>` : ""}</div>${p.url ? `<span class="destination">${esc(destination(p.url))}<span aria-hidden="true">↗</span></span>` : ""}</div>${p.url ? `<a class="cell-link" href="${esc(p.url)}" aria-label="${esc(p.name)}${p.description ? " — " + esc(p.description) : ""} — ${esc(destination(p.url))}"></a>` : `<button class="cell-focus" aria-label="About ${esc(p.name)}" aria-expanded="false"></button>`}</article>`,
+      `<article class="cell ${p.id}${p.logo.src || p.logo.markup ? " has-asset" : ""}"><div class="identity" aria-hidden="true">${mark(p)}</div><div class="details"><div><h2>${esc(p.name)}</h2>${p.description ? `<p>${esc(p.description)}</p>` : ""}</div>${p.url ? `<span class="destination">${esc(destination(p.url))}<span aria-hidden="true">↗</span></span>` : ""}</div>${p.url ? `<a class="cell-link" href="${esc(p.url)}" aria-label="${esc(p.name)}${p.description ? " — " + esc(p.description) : ""} — ${esc(destination(p.url))}"></a>` : `<button class="cell-focus" aria-label="About ${esc(p.name)}" aria-expanded="false"></button>`}</article>`,
   )
   .join("");
 function page(title, description, content, path = "/", label = "") {
