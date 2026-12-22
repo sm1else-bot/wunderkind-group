@@ -65,6 +65,9 @@ footer {
   }
 }
 @media (max-width: 700px) {
+  .destination {
+    display: none;
+  }
   header {
     height: 96px;
   }
