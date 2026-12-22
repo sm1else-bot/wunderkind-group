@@ -15,10 +15,12 @@ Open http://127.0.0.1:4173. `dist/` is the complete deployable website.
 ## Edit
 
 - `data/portfolio.json`: twelve approved portfolio entries in display order. Null URLs intentionally produce no links. PocketPixels intentionally has no description.
-- `data/site.json`: editable About text, canonical origin, recruitment URL, contact email, and empty Lostnfound catalogue.
-- `assets/brands/<id>/`: approved brand assets. Set each entry's `logo.src` and optional `logo.colorSrc` paths. `widthPercent`, `heightPercent`, `offsetX` and `offsetY` provide individual optical adjustments. Proportions are preserved. Current text treatments are placeholders.
-- Lostnfound lighthouse: set `lostnfound.logo` to the approved asset path. No replacement lighthouse has been invented.
-- Lostnfound releases: `{"title":"...","artist":"...","artwork":"/assets/brands/lostnfound/...","links":[{"label":"...","url":"https://..."}]}`. No releases supplied or invented.
+- `data/site.json`: editable About text, canonical origin, recruitment URL and contact email.
+- `assets/brands/<id>/`: approved brand assets. Set each entry's `logo.src` and optional `logo.colorSrc` paths. `widthPercent`, `heightPercent`, `offsetX` and `offsetY` provide individual optical adjustments. Proportions are preserved.
+- `data/lostnfound.json`: the complete record-label catalogue. Release records reference shared track IDs, so Eternal Sunshine is counted once even though it appears on two sleeves. Stream counts are edited in `tracks` independently of presentation.
+- `assets/lostnfound/artwork/`: 17 original release covers, stored locally. Each release records its artwork source and verified Apple Music / Spotify URLs.
+- `assets/lostnfound/shop.css`, `shop.js`, `texture.svg`, `woodgrain.svg`: the record shop's separate presentation and interaction. The composition is HTML, CSS and SVG, with individual cover images and the existing original lighthouse image. No screenshot is used in the page.
+- `scripts/lostnfound.mjs`: static label-page renderer. Corporate styles and scripts are not loaded on this page.
 
 ## Verify
 
@@ -39,4 +41,4 @@ The site carries its content security and referrer policies in HTML metadata. Gi
 
 ## Pending content
 
-All twelve portfolio identities are configured, including the approved outlined Chennai.one Marina Sunset composition. Pavilion and Aether use the requested self-hosted typography; the other supplied or repository-sourced brands are installed. The recruitment portal URL and public contact details remain unset. About copy is supplied by the owner. The minimal Lostnfound page remains unchanged; its separate lighthouse setting and catalogue can be configured later.
+All twelve portfolio identities are configured, including the approved outlined Chennai.one Marina Sunset composition. Pavilion and Aether use the requested self-hosted typography; the other supplied or repository-sourced brands are installed. The recruitment portal URL and public contact details remain unset. About copy is supplied by the owner. Lostnfound now has its own catalogue page. Its demo submission URL and official social profile URLs remain unset; unverified social links are omitted. Sailor Song remains listed without a Spotify destination because it is unavailable. Its duration and the nine unknown per-track stream counts remain null. No provisional estimates are published.

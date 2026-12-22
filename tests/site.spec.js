@@ -253,7 +253,7 @@ test("keyboard reveals details and permits direct navigation", async ({
   await page.locator(".lostnfound .cell-link").focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/lostnfound\/?$/);
-  await expect(page.getByText("No releases listed.")).toBeVisible();
+  await expect(page.getByRole("heading", {name:"lostnfound. releases",exact:true})).toBeVisible();
 });
 test("supporting pages and unknown routes", async ({ page, request }) => {
   for (const route of ["about", "careers", "contact", "lostnfound"]) {

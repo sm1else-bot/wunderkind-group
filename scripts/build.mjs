@@ -1,4 +1,5 @@
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
+import { renderLostnfound } from "./lostnfound.mjs";
 const portfolio = JSON.parse(await readFile("data/portfolio.json", "utf8"));
 const site = JSON.parse(await readFile("data/site.json", "utf8"));
 const brandMarkup = new Map(
@@ -71,12 +72,7 @@ const pages = {
     "/contact",
     "Contact",
   ),
-  "/lostnfound": page(
-    "Lostnfound | Independent record label",
-    "Lostnfound. An independent record label.",
-    `<main id="main" class="label-page"><div class="label-masthead">${site.lostnfound.logo ? `<img src="${esc(site.lostnfound.logo)}" alt="Lostnfound lighthouse" width="100" height="120">` : ""}<h1>lostnfound</h1><p>Independent record label.</p></div><div class="label-catalogue"><h2>Catalogue</h2>${site.lostnfound.releases.length ? site.lostnfound.releases.map((r) => `<article>${r.artwork ? `<img src="${esc(r.artwork)}" alt="${esc(r.title)} artwork" width="160" height="160">` : ""}<h3>${esc(r.title)}</h3><p>${esc(r.artist)}</p>${(r.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(" ")}</article>`).join("") : "<p>No releases listed.</p>"}</div></main>`,
-    "/lostnfound",
-  ),
+  "/lostnfound": await renderLostnfound(site.origin),
   "/404": page(
     "Page not found | The Wunderkind Group",
     "Page not found.",
