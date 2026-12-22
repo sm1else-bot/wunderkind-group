@@ -27,7 +27,7 @@ const mark = (p) =>
 const cards = portfolio
   .map(
     (p) =>
-      `<article class="cell ${p.id}${p.logo.src || p.logo.markup ? " has-asset" : ""}"><div class="identity" aria-hidden="true">${mark(p)}</div><div class="details"><div><h2>${esc(p.name)}</h2>${p.description ? `<p>${esc(p.description)}</p>` : ""}</div>${p.url ? `<span class="destination">${esc(destination(p.url))}<span aria-hidden="true">↗</span></span>` : ""}</div>${p.url ? `<a class="cell-link" href="${esc(p.url)}" aria-label="${esc(p.name)}${p.description ? " — " + esc(p.description) : ""} — ${esc(destination(p.url))}"></a>` : `<button class="cell-focus" aria-label="About ${esc(p.name)}" aria-expanded="false"></button>`}</article>`,
+      `<article class="cell ${p.id}${p.logo.src || p.logo.markup ? " has-asset" : ""}"><div class="identity" aria-hidden="true">${mark(p)}</div><div class="details"><div><h2>${esc(p.name)}</h2>${p.description ? `<p>${esc(p.description)}</p>` : ""}</div>${p.url ? `<span class="destination">${esc(destination(p.url))}<span aria-hidden="true">↗</span></span>` : ""}</div>${p.url ? `<a class="cell-link" href="${esc(p.url)}" aria-label="${esc(p.name)}${p.description ? ", " + esc(p.description) : ""}, ${esc(destination(p.url))}"></a>` : `<button class="cell-focus" aria-label="About ${esc(p.name)}" aria-expanded="false"></button>`}</article>`,
   )
   .join("");
 function page(title, description, content, path = "/", label = "") {
@@ -43,14 +43,14 @@ const pages = {
     `<main id="main"><section class="portfolio" aria-label="Portfolio directory">${cards}</section></main>`,
   ),
   "/about": page(
-    "About — The Wunderkind Group",
+    "About | The Wunderkind Group",
     "About The Wunderkind Group.",
     info("About", site.about.map((p) => `<p>${esc(p)}</p>`).join("")),
     "/about",
     "About",
   ),
   "/careers": page(
-    "Careers — The Wunderkind Group",
+    "Careers | The Wunderkind Group",
     "Careers at The Wunderkind Group.",
     info(
       "Careers",
@@ -60,7 +60,7 @@ const pages = {
     "Careers",
   ),
   "/contact": page(
-    "Contact — The Wunderkind Group",
+    "Contact | The Wunderkind Group",
     "Contact The Wunderkind Group.",
     info(
       "Contact",
@@ -72,13 +72,13 @@ const pages = {
     "Contact",
   ),
   "/lostnfound": page(
-    "Lostnfound — Independent record label",
+    "Lostnfound | Independent record label",
     "Lostnfound. An independent record label.",
     `<main id="main" class="label-page"><div class="label-masthead">${site.lostnfound.logo ? `<img src="${esc(site.lostnfound.logo)}" alt="Lostnfound lighthouse" width="100" height="120">` : ""}<h1>lostnfound</h1><p>Independent record label.</p></div><div class="label-catalogue"><h2>Catalogue</h2>${site.lostnfound.releases.length ? site.lostnfound.releases.map((r) => `<article>${r.artwork ? `<img src="${esc(r.artwork)}" alt="${esc(r.title)} artwork" width="160" height="160">` : ""}<h3>${esc(r.title)}</h3><p>${esc(r.artist)}</p>${(r.links || []).map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(" ")}</article>`).join("") : "<p>No releases listed.</p>"}</div></main>`,
     "/lostnfound",
   ),
   "/404": page(
-    "Page not found — The Wunderkind Group",
+    "Page not found | The Wunderkind Group",
     "Page not found.",
     info(
       "Page not found",
