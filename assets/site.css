@@ -2,8 +2,8 @@
   box-sizing: border-box;
 }
 html {
-  background: #f9f9f6;
-  color: #20211f;
+  background: #ffffff;
+  color: #202124;
 }
 body {
   margin: 0;
@@ -27,7 +27,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #c9cac4;
+  border-bottom: 1px solid #d0d3d8;
 }
 .wordmark {
   font-size: 35px;
@@ -67,12 +67,12 @@ button:focus-visible {
   align-items: center;
   height: 91px;
   font-size: 11px;
-  color: #686a63;
+  color: #656b75;
 }
 .directory-label h1 {
   font-size: 11px;
   font-weight: 400;
-  color: #20211f;
+  color: #202124;
 }
 .directory-label span {
   letter-spacing: 0.03em;
@@ -80,22 +80,22 @@ button:focus-visible {
 .portfolio {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid #c9cac4;
-  border-left: 1px solid #c9cac4;
+  border-top: 1px solid #d0d3d8;
+  border-left: 1px solid #d0d3d8;
 }
 .cell {
   position: relative;
   aspect-ratio: 1.19;
   isolation: isolate;
-  border-bottom: 1px solid #c9cac4;
-  border-right: 1px solid #c9cac4;
+  border-bottom: 1px solid #d0d3d8;
+  border-right: 1px solid #d0d3d8;
   transition: background 0.18s;
 }
 .index {
   position: absolute;
   left: 17px;
   top: 15px;
-  color: #94968f;
+  color: #9299a3;
   font: 10px monospace;
 }
 .identity {
@@ -132,7 +132,7 @@ button:focus-visible {
   font-size: 10px;
   line-height: 1.5;
   margin: 0;
-  color: #65685f;
+  color: #626975;
   max-width: 175px;
 }
 .destination {
@@ -160,7 +160,7 @@ button:focus-visible {
 .cell:hover,
 .cell:focus-within,
 .cell.is-open {
-  background: #eeeee8;
+  background: #f1f4f8;
 }
 .cell:hover .details,
 .cell:focus-within .details,
@@ -171,7 +171,7 @@ button:focus-visible {
 .cell:focus-within .identity,
 .cell.is-open .identity {
   transform: translateY(-8px);
-  color: var(--brand, #20211f);
+  color: var(--brand, #202124);
 }
 .pavilion {
   --brand: #236b35;
@@ -231,7 +231,7 @@ button:focus-visible {
   letter-spacing: -1.4px;
 }
 .chennai {
-  --brand: #ad5c22;
+  --brand: #345c9c;
 }
 .chennai .identity {
   font:
@@ -290,15 +290,15 @@ button:focus-visible {
   justify-content: space-between;
   padding: 25px 0 67px;
   font-size: 10px;
-  color: #686a63;
+  color: #656b75;
 }
 footer {
-  border-top: 1px solid #c9cac4;
+  border-top: 1px solid #d0d3d8;
   display: flex;
   justify-content: space-between;
   padding: 27px 0 32px;
   font-size: 10px;
-  color: #6f7168;
+  color: #666d78;
 }
 footer span:nth-child(2) {
   margin-left: auto;
@@ -313,7 +313,7 @@ footer span:nth-child(2) {
 }
 .page-label {
   font-size: 11px;
-  color: #686a63;
+  color: #656b75;
 }
 .info-body {
   padding-top: 70px;
@@ -333,7 +333,7 @@ footer span:nth-child(2) {
 }
 .info p.muted {
   font-size: 15px;
-  color: #707268;
+  color: #666d78;
 }
 .text-link {
   border-bottom: 1px solid;
@@ -376,7 +376,7 @@ footer span:nth-child(2) {
   padding-bottom: 10px;
 }
 .label-catalogue p {
-  color: #686a63;
+  color: #656b75;
 }
 .skip {
   position: fixed;
