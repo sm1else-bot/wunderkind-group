@@ -39,4 +39,4 @@ The site carries its content security and referrer policies in HTML metadata. Gi
 
 ## Pending content
 
-A portfolio asset is still pending for Chennai.one. Pavilion and Aether use the requested self-hosted typography; the other supplied or repository-sourced brands are installed. The recruitment portal URL and public contact details remain unset. About copy is supplied by the owner. The minimal Lostnfound page remains unchanged; its separate lighthouse setting and catalogue can be configured later.
+All twelve portfolio identities are configured, including the approved outlined Chennai.one Marina Sunset composition. Pavilion and Aether use the requested self-hosted typography; the other supplied or repository-sourced brands are installed. The recruitment portal URL and public contact details remain unset. About copy is supplied by the owner. The minimal Lostnfound page remains unchanged; its separate lighthouse setting and catalogue can be configured later.

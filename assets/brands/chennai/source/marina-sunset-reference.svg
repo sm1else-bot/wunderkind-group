@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180">
+  <defs>
+    <clipPath id="chennai-wordmark">
+      <text x="320" y="132" text-anchor="middle" font-family="Fascinate" font-size="115" textLength="600" lengthAdjust="spacingAndGlyphs">CHENNAI</text>
+    </clipPath>
+  </defs>
+  <text x="320" y="132" text-anchor="middle" font-family="Fascinate" font-size="115" textLength="600" lengthAdjust="spacingAndGlyphs" fill="#DA6A39">CHENNAI</text>
+  <g clip-path="url(#chennai-wordmark)">
+    <circle cx="372" cy="68" r="35" fill="#F4CC86" opacity=".9"/>
+    <g transform="translate(0,35) scale(1.067,.54)">
+      <path d="M0 173 H34 V137 H44 V123 L57 105 L70 123 V137 H114 V98 H125 V62 L136 44 L147 62 V98 H158 V137 H202 V123 L215 105 L228 123 V137 H238 V173 H266 V161 H278 V149 H287 L292 120 L308 110 L313 91 L324 76 L335 91 L340 110 L356 120 L361 149 H370 V161 H382 V173 H424 V22 H502 V173 H600 L600 250 H0 Z" fill="#233D50"/>
+      <circle cx="136" cy="79" r="8" fill="none" stroke="#DA6A39" stroke-width="3"/>
+    </g>
+  </g>
+  <text x="618" y="165" text-anchor="end" font-family="Limelight" font-size="36" letter-spacing="2" fill="#DA6A39">001</text>
+</svg>

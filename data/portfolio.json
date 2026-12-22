@@ -138,16 +138,14 @@
     "name": "Chennai.one",
     "description": "Civic initiative with media and tourism ambitions.",
     "url": "https://chennai.one",
-    "mark": [
-      "chennai.one"
-    ],
+    "mark": [],
     "logo": {
-      "src": null,
-      "colorSrc": null,
+      "src": "/assets/brands/chennai/marina-sunset.svg",
+      "colorSrc": "/assets/brands/chennai/marina-sunset.svg",
       "widthPercent": 80,
       "heightPercent": 55,
       "offsetX": 0,
-      "offsetY": 0,
+      "offsetY": -4,
       "markup": null
     }
   },
