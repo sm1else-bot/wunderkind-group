@@ -1,6 +1,10 @@
 {
   "origin": "https://wunderkind.group",
-  "about": [],
+  "about": [
+    "Established in 2023, The Wunderkind Group is an NYC-based, builder-first venture studio and emerging holding company, with interests spanning healthcare, enterprise software, artificial intelligence, independent games, music and media.",
+    "The brainchild of Jessenth Ebenezer, the group traces its roots back to a three-person technology startup founded in North Chennai in 2015. Over the years, its entrepreneurial lineage has taken on several distinct identities, reflecting the evolving interests of its founder. His background as a creative technologist has shaped a diverse body of work, spanning products, businesses and creative endeavours that have reached audiences and users across the globe.",
+    "Wunderkind actively develops and operates its portfolio of products, research programmes and ventures. Direct ownership and involvement in the development process are recurring characteristics of the group, regardless of the industry or domain in which it operates."
+  ],
   "careersUrl": null,
   "contactEmail": null,
   "lostnfound": {
